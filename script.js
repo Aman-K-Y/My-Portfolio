@@ -11,7 +11,7 @@
   'use strict';
 
   const RECIPIENT_EMAIL = 'amankmrydv1514@gmail.com';
-  const WEB3FORMS_ACCESS_KEY = '0286ce87-e36e-4e1c-8e9c-12139a7b33ae';
+  const WEB3FORMS_ACCESS_KEY = 'b8bb6465-a648-4bc8-878a-6f9efc87d7a2';
   const WEB3FORMS_API_URL = 'https://api.web3forms.com/submit';
 
   // Set current year dynamically
