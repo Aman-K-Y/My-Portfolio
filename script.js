@@ -4,14 +4,15 @@
    - Scroll-triggered reveals & active nav state
    - Skill category filtering
    - One-click email copy with toast feedback
-   - Real email delivery via FormSubmit AJAX endpoint
+   - Real email delivery via Web3Forms API endpoint
    ========================================================================== */
 
 (() => {
   'use strict';
 
   const RECIPIENT_EMAIL = 'amankmrydv1514@gmail.com';
-  const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+  const WEB3FORMS_ACCESS_KEY = '0286ce87-e36e-4e1c-8e9c-12139a7b33ae';
+  const WEB3FORMS_API_URL = 'https://api.web3forms.com/submit';
 
   // Set current year dynamically
   const yearEl = document.getElementById('year');
@@ -182,7 +183,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Contact Form Validation & Real Inbox Delivery (FormSubmit AJAX)
+     6. Contact Form Validation & Real Inbox Delivery (Web3Forms API)
      ------------------------------------------------------------------------ */
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
@@ -259,9 +260,9 @@
       event.preventDefault();
       if (feedback) feedback.hidden = true;
 
-      // Spam trap check
-      const honeypot = form.querySelector('input[name="_honey"]');
-      if (honeypot && honeypot.value.trim() !== '') return;
+      // Spam trap check (Web3Forms botcheck checkbox)
+      const botcheck = form.querySelector('input[name="botcheck"]');
+      if (botcheck && botcheck.checked) return;
 
       let valid = true;
       Object.values(fields).forEach(({ el, error, validate }) => {
@@ -285,43 +286,35 @@
       if (btnLabel) btnLabel.textContent = 'Sending…';
 
       const mailto = buildMailtoLink(name, phone, email, message);
-      const isLocalPreview =
-        window.location.protocol === 'file:' ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1';
-
-      // Build FormData (avoids slow CORS OPTIONS preflight with FormSubmit)
-      const payload = new FormData();
-      payload.append('name', name);
-      payload.append('phone', phone);
-      payload.append('email', email);
-      payload.append('message', message);
-      payload.append('_replyto', email);
-      payload.append('_subject', `Portfolio Message from ${name}`);
-      payload.append('_template', 'table');
-      payload.append('_captcha', 'false');
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       try {
-        const response = await fetch(FORMSUBMIT_AJAX_URL, {
+        const response = await fetch(WEB3FORMS_API_URL, {
           method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: payload,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name,
+            phone,
+            email,
+            replyto: email,
+            subject: `Portfolio Message from ${name}`,
+            from_name: 'Aman Portfolio',
+            message,
+            botcheck: ''
+          }),
           signal: controller.signal
         });
 
         clearTimeout(timeoutId);
-        const rawText = await response.text();
-        let data = {};
-        try {
-          data = JSON.parse(rawText);
-        } catch {
-          data = {};
-        }
+        const data = await response.json().catch(() => ({}));
 
-        if (response.ok && (data.success === true || data.success === 'true')) {
+        if (response.ok && data.success === true) {
           setFeedback(
             'success',
             `Thank you, <strong>${escapeHtml(name)}</strong>! Your message has been sent directly to my inbox. I'll reply to <strong>${escapeHtml(email)}</strong> soon.`
@@ -330,37 +323,18 @@
           showToast('Message delivered successfully');
         } else {
           const apiMsg = typeof data.message === 'string' ? data.message.trim() : '';
-          if (apiMsg.toLowerCase().includes('activat')) {
-            setFeedback(
-              'error',
-              `One-time activation email sent to <strong>${RECIPIENT_EMAIL}</strong>. Check your inbox (and Spam) and click <strong>Activate Form</strong> once. After that, every message arrives directly! Or <a href="${mailto}">send via your email app now</a>.`
-            );
-          } else if (isLocalPreview) {
-            setFeedback(
-              'error',
-              `${apiMsg ? escapeHtml(apiMsg) + ' ' : ''}FormSubmit requires your live <strong>HTTPS</strong> site (Netlify or GitHub Pages) to deliver messages reliably. You can also <a href="${mailto}">test via your email app</a>.`
-            );
-          } else {
-            setFeedback(
-              'error',
-              `${apiMsg ? escapeHtml(apiMsg) + ' — ' : 'Could not deliver automatically right now. '}Please <a href="${mailto}">click here to send via your email app</a> instead.`
-            );
-          }
+          setFeedback(
+            'error',
+            `${apiMsg ? escapeHtml(apiMsg) + ' — ' : 'Could not deliver automatically right now. '}Please <a href="${mailto}">click here to send via your email app</a> instead.`
+          );
         }
       } catch (err) {
         clearTimeout(timeoutId);
         const timedOut = err && err.name === 'AbortError';
-        if (timedOut) {
-          setFeedback(
-            'error',
-            `Request timed out${isLocalPreview ? ' (FormSubmit often blocks or delays local 127.0.0.1 previews — it works once deployed to Netlify/GitHub Pages)' : ''}. Please <a href="${mailto}">send directly via your email app</a> instead.`
-          );
-        } else {
-          setFeedback(
-            'error',
-            `Could not reach the mail service${isLocalPreview ? ' from this local preview (deploy to Netlify/GitHub Pages for live delivery)' : ''}. You can <a href="${mailto}">send directly via your email app</a> instead.`
-          );
-        }
+        setFeedback(
+          'error',
+          `${timedOut ? 'Request timed out.' : 'Could not reach the mail service.'} Please <a href="${mailto}">send directly via your email app</a> instead.`
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.classList.remove('is-loading');

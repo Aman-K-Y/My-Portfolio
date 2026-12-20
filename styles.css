@@ -1760,6 +1760,18 @@ main, footer {
   box-shadow: 0 0 0 3px rgba(239, 91, 42, 0.16);
 }
 
+/* Keep browser autofill dark instead of flashing bright white */
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus,
+.form-field textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0d0a0b inset !important;
+  -webkit-text-fill-color: var(--snow) !important;
+  caret-color: var(--snow);
+  border-color: var(--ember-border);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .form-field input.is-invalid,
 .form-field textarea.is-invalid {
   border-color: rgba(243, 161, 153, 0.65);
