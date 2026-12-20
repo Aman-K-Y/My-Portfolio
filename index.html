@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aman Kumar Yadav — Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Aman Kumar Yadav — Aspiring Full-Stack Developer specializing in Java, Spring Boot, RESTful APIs, PHP, DSA, and AI/ML. Open to internships and developer roles.">
+  <meta property="og:title" content="Aman Kumar Yadav — Full-Stack Developer">
+  <meta property="og:description" content="Full-Stack Developer building reliable web applications with Java, Spring Boot, RESTful APIs, PHP, and strong CS fundamentals.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d0b0c">
+
+  <!-- Fonts: Plus Jakarta Sans (bold modern editorial), Instrument Serif (quiet italics), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d94f26'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%23fbf7f3'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle falling snow across the entire winter evening -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Navigation (transparent over hero ember sunset, dark frosted ink glass on scroll) -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Aman Kumar Yadav — Home">
+        <span class="brand-seal" aria-hidden="true">A</span>
+        <span class="brand-text">Aman<span class="brand-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#approach" class="nav-link">Strengths</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li>
+          <a href="#contact" class="nav-pill-cta">
+            <span>Get in touch</span>
+            <span class="pill-arrow" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Billboard Card — Korean Winter Sunset (Persimmon Ember × Ink × Snow) -->
+    <section class="hero-stage" aria-label="Introduction">
+      <div class="hero-card">
+        <!-- Atmospheric persimmon-moon + minimalist winter hanok eaves & mountain ink silhouette -->
+        <div class="hero-artwork" aria-hidden="true">
+          <div class="winter-moon"></div>
+          <!-- Distant minute winter birds gliding left to right across the sun -->
+          <div class="winter-birds">
+            <svg class="bird bird--1" viewBox="0 0 36 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="bird-wing-l" d="M18 10 C13 4, 7 3, 2 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="bird-wing-r" d="M18 10 C23 4, 29 3, 34 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="bird bird--2" viewBox="0 0 36 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="bird-wing-l" d="M18 10 C13 4, 7 3, 2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path class="bird-wing-r" d="M18 10 C23 4, 29 3, 34 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="bird bird--3" viewBox="0 0 36 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="bird-wing-l" d="M18 10 C13 4, 7 3, 2 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="bird-wing-r" d="M18 10 C23 4, 29 3, 34 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="bird bird--4" viewBox="0 0 36 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="bird-wing-l" d="M18 10 C13 4, 7 3, 2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path class="bird-wing-r" d="M18 10 C23 4, 29 3, 34 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="bird bird--5" viewBox="0 0 36 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="bird-wing-l" d="M18 10 C13 4, 7 3, 2 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path class="bird-wing-r" d="M18 10 C23 4, 29 3, 34 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <svg class="winter-silhouette" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Distant misty ridge -->
+            <path d="M0 370 C180 315, 310 340, 490 285 C670 230, 820 275, 1010 215 C1100 186, 1160 205, 1200 198 L1200 520 L0 520 Z" fill="rgba(22, 8, 7, 0.42)"/>
+            <!-- Grounded minimalist pine silhouettes on the distant ridges -->
+            <g fill="rgba(20, 8, 7, 0.56)">
+              <!-- Far-left ridge pines -->
+              <path d="M128 362 L119 362 L124 345 L117 345 L124 328 L120 328 L126 308 L132 328 L128 328 L135 345 L128 345 L133 362 Z"/>
+              <path d="M152 365 L145 365 L149 351 L144 351 L149 337 L146 337 L151 322 L156 337 L153 337 L158 351 L153 351 L157 365 Z"/>
+              <!-- Far-right ridge pines (firmly rooted in ridge) -->
+              <path d="M1076 238 L1063 238 L1070 216 L1060 216 L1070 194 L1064 194 L1073 168 L1082 194 L1076 194 L1086 216 L1076 216 L1083 238 Z"/>
+              <path d="M1110 242 L1100 242 L1105 224 L1097 224 L1105 206 L1100 206 L1107 186 L1114 206 L1109 206 L1117 224 L1109 224 L1114 242 Z"/>
+              <path d="M1044 246 L1036 246 L1040 232 L1034 232 L1040 218 L1036 218 L1042 202 L1048 218 L1044 218 L1050 232 L1044 232 L1048 246 Z"/>
+            </g>
+            <!-- Mid ink mountain -->
+            <path d="M0 430 C210 365, 390 405, 610 330 C790 268, 960 320, 1200 260 L1200 520 L0 520 Z" fill="rgba(16, 7, 7, 0.68)"/>
+            <!-- Minimalist Korean hanok roof eaves silhouette (right-center accent) -->
+            <g transform="translate(525, 290)" opacity="0.92">
+              <path d="M-95 48 C-40 42, 20 18, 75 0 C130 18, 190 42, 245 48 C220 55, 195 57, 175 56 L175 110 L-25 110 L-25 56 C-45 57, -70 55, -95 48 Z" fill="#11090a"/>
+              <path d="M-50 47 C0 40, 42 22, 75 9 C108 22, 150 40, 200 47" stroke="rgba(255, 224, 200, 0.14)" stroke-width="1.5"/>
+              <!-- Warm glowing paper lattice window (hanji) -->
+              <rect x="44" y="68" width="62" height="32" rx="2" fill="rgba(255, 168, 104, 0.28)"/>
+              <line x1="65" y1="68" x2="65" y2="100" stroke="#11090a" stroke-width="2"/>
+              <line x1="85" y1="68" x2="85" y2="100" stroke="#11090a" stroke-width="2"/>
+              <line x1="44" y1="84" x2="106" y2="84" stroke="#11090a" stroke-width="2"/>
+            </g>
+            <!-- Deep ink floor fade -->
+            <path d="M0 448 L1200 448 L1200 520 L0 520 Z" fill="url(#inkFade)"/>
+            <defs>
+              <linearGradient id="inkFade" x1="0" y1="448" x2="0" y2="520" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#110a0a" stop-opacity="0"/>
+                <stop offset="1" stop-color="#0f0b0c" stop-opacity="0.92"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="hero-inner container">
+          <div class="hero-grid">
+            <!-- Left Display Headline -->
+            <div class="hero-left reveal">
+              <div class="hero-eyebrow">
+                <span>Hey, I’m</span>
+              </div>
+
+              <h1 class="hero-title hero-title--name">
+                Aman Kumar<span class="hero-title-line">Yadav</span>
+              </h1>
+
+              <div class="hero-actions">
+                <a href="#contact" class="btn btn-snow btn-snow--pill">
+                  <span>Connect with me</span>
+                  <span class="pill-arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Editorial Statement -->
+            <div class="hero-right reveal">
+              <p class="hero-quote">
+                Good software should feel <em>quiet &amp; effortless.</em>
+              </p>
+              <p class="hero-summary">
+                B.Tech CS (AI/ML) student crafting practical web apps with
+                <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>RESTful APIs</strong>,
+                and <strong>PHP</strong> — backed by DSA, Docker fundamentals, and careful debugging.
+              </p>
+              <div class="hero-social-links">
+                <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://leetcode.com/u/ydv_aman_kmr/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+                <span aria-hidden="true">·</span>
+                <a href="mailto:amankmrydv1514@gmail.com">Email</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Numbered 4-Column Pillar Strip inside Hero (echoing reference image) -->
+          <div class="hero-pillars reveal" aria-label="Core focus areas">
+            <a href="#projects" class="pillar">
+              <span class="pillar-num">#01</span>
+              <span class="pillar-name">Full-Stack Web Apps</span>
+            </a>
+            <a href="#skills" class="pillar">
+              <span class="pillar-num">#02</span>
+              <span class="pillar-name">Spring Boot &amp; REST APIs</span>
+            </a>
+            <a href="https://leetcode.com/u/ydv_aman_kmr/" target="_blank" rel="noopener noreferrer" class="pillar">
+              <span class="pillar-num">#03</span>
+              <span class="pillar-name">DSA &amp; Problem Solving</span>
+            </a>
+            <a href="#approach" class="pillar">
+              <span class="pillar-num">#04</span>
+              <span class="pillar-name">AI-Assisted Delivery</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleek Tech Strip Right Under Hero Curve -->
+    <section class="stack-strip" aria-label="Core technologies">
+      <div class="container stack-strip-inner">
+        <span class="stack-strip-label">Core stack &amp; foundations</span>
+        <div class="stack-items" aria-label="Technology list">
+          <span class="stack-item"><span class="stack-glyph" aria-hidden="true">◆</span>Java</span>
+          <span class="stack-item stack-item--accent"><span class="stack-glyph" aria-hidden="true">✦</span>Spring Boot</span>
+          <span class="stack-item stack-item--accent"><span class="stack-glyph" aria-hidden="true">⇄</span>RESTful API</span>
+          <span class="stack-item"><span class="stack-glyph" aria-hidden="true">◈</span>PHP</span>
+          <span class="stack-item"><span class="stack-glyph" aria-hidden="true">⛁</span>SQL</span>
+          <span class="stack-item"><span class="stack-glyph" aria-hidden="true">▣</span>Docker</span>
+          <span class="stack-item"><span class="stack-glyph" aria-hidden="true">⚿</span>JWT &amp; RBAC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (editorial split matching reference's dark section) -->
+    <section class="section container" id="about">
+      <div class="editorial-split">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <span>Behind the Code</span>
+          </div>
+          <h2 class="display-heading">
+            Building Software<br>That Solves Real<br>Everyday Problems
+          </h2>
+        </div>
+
+        <div class="editorial-right reveal">
+          <p class="editorial-lead">
+            I’m an aspiring Full-Stack Developer pursuing my B.Tech in Computer Science (AI/ML) at
+            IILM University, Greater Noida — focused on clean architecture, dependable backend workflows,
+            and thoughtful user experience.
+          </p>
+          <p class="editorial-sub">
+            From developing and deploying <strong>WorkBridge</strong> to practicing algorithmic thinking on
+            LeetCode, I pair strong fundamentals in DSA, OOP, DBMS, and OS with modern tooling to ship
+            practical software responsibly.
+          </p>
+          <div class="editorial-cta-row">
+            <a href="https://workbridge-frontend-doz6.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-ember btn-live-cta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Live WorkBridge</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+            <a href="#projects" class="btn btn-ghost">Explore Projects</a>
+            <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer" class="text-link">View GitHub Profile ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recruiter Quick-Scan Snapshot Bar -->
+      <div class="recruiter-brief reveal" aria-label="Recruiter quick summary">
+        <div class="brief-item">
+          <span class="mono-label">Academic Standing</span>
+          <span class="brief-value">8.28 / 10 CGPA</span>
+          <span class="brief-meta">IILM University · B.Tech CS (AI/ML)</span>
+        </div>
+        <div class="brief-item">
+          <span class="mono-label">Target Roles</span>
+          <span class="brief-value">Full-Stack / Backend</span>
+          <span class="brief-meta">Internships &amp; Junior Dev Opportunities</span>
+        </div>
+        <div class="brief-item">
+          <span class="mono-label">Availability</span>
+          <span class="brief-value">
+            <span class="live-dot live-dot--inline" aria-hidden="true"></span>
+            Open to Connect
+          </span>
+          <span class="brief-meta">Class of May 2027 · Remote / Hybrid</span>
+        </div>
+        <div class="brief-item">
+          <span class="mono-label">Proof of Work</span>
+          <span class="brief-value">Live Deployed App</span>
+          <span class="brief-meta">WorkBridge · GitHub · LeetCode</span>
+        </div>
+      </div>
+
+      <!-- Coursework Row -->
+      <div class="coursework-bar reveal">
+        <span class="mono-label">Relevant Coursework</span>
+        <div class="coursework-pills">
+          <span class="pill">Data Structures &amp; Algorithms (DSA)</span>
+          <span class="pill">Object-Oriented Programming (OOP)</span>
+          <span class="pill">Database Management Systems (DBMS)</span>
+          <span class="pill">Operating Systems (OS)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ink-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Recruiter Value Section: What I Bring to a Team -->
+    <section class="section container" id="approach">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">
+          <span>01 · Engineering Mindset</span>
+        </div>
+        <h2 class="section-heading">What I bring to a team</h2>
+        <p class="section-sub">
+          Beyond languages and frameworks — how I approach building, debugging, and learning on real projects.
+        </p>
+      </div>
+
+      <div class="strengths-grid">
+        <article class="strength-card reveal">
+          <span class="strength-index">01</span>
+          <h3 class="strength-title">Strong CS Fundamentals</h3>
+          <p class="strength-desc">
+            Solid grounding in Data Structures &amp; Algorithms, OOP, DBMS, and Operating Systems — helping me
+            reason clearly about data flow, edge cases, and maintainable structure instead of quick patches.
+          </p>
+        </article>
+
+        <article class="strength-card reveal">
+          <span class="strength-index">02</span>
+          <h3 class="strength-title">AI-Assisted, Human-Verified</h3>
+          <p class="strength-desc">
+            I use prompt engineering and AI tools thoughtfully to speed up scaffolding — then personally customize
+            UI components, integrate features, debug behavior, and manually verify every workflow.
+          </p>
+        </article>
+
+        <article class="strength-card reveal">
+          <span class="strength-index">03</span>
+          <h3 class="strength-title">End-to-End Ownership</h3>
+          <p class="strength-desc">
+            Comfortable moving from backend logic, JWT/RBAC security concepts, and RESTful API design to
+            deploying live applications and refining usability through iterative testing.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ink-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Projects Section -->
+    <section class="section container" id="projects">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">
+          <span>02 · Selected Work</span>
+        </div>
+        <h2 class="section-heading">Featured Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: WorkBridge -->
+        <article class="project-card reveal">
+          <div class="project-preview project-preview--ember" aria-hidden="true">
+            <div class="mockup-bar">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-url">workbridge-frontend-doz6.onrender.com</span>
+            </div>
+            <div class="mockup-content">
+              <div class="mockup-col">
+                <div class="mockup-tag">Marketplace · Live</div>
+                <div class="mockup-title">WorkBridge</div>
+                <div class="mockup-line mockup-line--wide"></div>
+                <div class="mockup-line mockup-line--mid"></div>
+                <div class="mockup-chips">
+                  <span>Clients</span>
+                  <span>Freelancers</span>
+                  <span>Deployed</span>
+                </div>
+              </div>
+              <div class="mockup-panel">
+                <div class="mockup-mini-card">
+                  <span class="mini-dot"></span>
+                  <div>
+                    <div class="mini-bar mini-bar--lg"></div>
+                    <div class="mini-bar mini-bar--sm"></div>
+                  </div>
+                </div>
+                <div class="mockup-mini-card">
+                  <span class="mini-dot mini-dot--snow"></span>
+                  <div>
+                    <div class="mini-bar mini-bar--md"></div>
+                    <div class="mini-bar mini-bar--xs"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="mono-label">Freelancer Marketplace</span>
+              <span class="status-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                Live Demo
+              </span>
+            </div>
+
+            <h3 class="project-title">WorkBridge</h3>
+
+            <div class="project-facts">
+              <span><strong>Focus:</strong> Client–Freelancer Platform</span>
+              <span><strong>Outcome:</strong> Deployed &amp; Manually Tested</span>
+            </div>
+
+            <ul class="project-points">
+              <li>Developed a freelancer marketplace inspired by Freelancer to connect clients with freelancers through a unified platform.</li>
+              <li>Leveraged AI tools for initial implementation while personally customizing UI components, refining workflows, integrating features, and debugging functionality.</li>
+              <li>Improved usability and overall user experience through iterative manual testing and refinement.</li>
+            </ul>
+
+            <div class="project-tags">
+              <span class="tag">Full-Stack</span>
+              <span class="tag">UI Customization</span>
+              <span class="tag">RESTful API</span>
+              <span class="tag">Manual Testing</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://workbridge-frontend-doz6.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-ember btn-sm">
+                <span>Live Demo</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Shortlink -->
+        <article class="project-card reveal">
+          <div class="project-preview project-preview--ink" aria-hidden="true">
+            <div class="mockup-bar">
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-dot"></span>
+              <span class="mockup-url">shortlink · url-service</span>
+            </div>
+            <div class="mockup-shortlink">
+              <div class="url-box">
+                <span class="url-label">ORIGINAL URL</span>
+                <span class="url-text">https://example.com/projects/archive/2026/docs…</span>
+              </div>
+              <div class="url-arrow">↓</div>
+              <div class="url-box url-box--accent">
+                <span class="url-label">COMPACT SHORTLINK</span>
+                <span class="url-text url-text--accent">shrt.ly/a7k9x</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="mono-label">URL Shortener</span>
+              <span class="status-pill status-pill--subtle">Web Utility</span>
+            </div>
+
+            <h3 class="project-title">Shortlink</h3>
+
+            <div class="project-facts">
+              <span><strong>Focus:</strong> Link Generation &amp; Routing</span>
+              <span><strong>Outcome:</strong> Reliable Redirection Flow</span>
+            </div>
+
+            <ul class="project-points">
+              <li>Built a URL-shortening application that converts lengthy web addresses into compact, shareable links.</li>
+              <li>Implemented core link-generation and redirection functionality so shortened URLs reliably route visitors to original destinations.</li>
+              <li>Focused on clean link handling, application reliability, and systematic workflow testing.</li>
+            </ul>
+
+            <div class="project-tags">
+              <span class="tag">Link Generation</span>
+              <span class="tag">Redirection</span>
+              <span class="tag">Backend Logic</span>
+              <span class="tag">Testing</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span>View on GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="projects-footnote reveal">
+        Explore more repositories and ongoing DSA practice on
+        <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (@AMAN-K-Y) ↗</a>
+        and
+        <a href="https://leetcode.com/u/ydv_aman_kmr/" target="_blank" rel="noopener noreferrer" class="text-link">LeetCode (@ydv_aman_kmr) ↗</a>.
+      </p>
+    </section>
+
+    <div class="container">
+      <div class="ink-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Skills Section -->
+    <section class="section container" id="skills">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <div class="section-eyebrow">
+            <span>03 · Technical Toolkit</span>
+          </div>
+          <h2 class="section-heading">Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+          <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-tab" data-filter="backend" role="tab" aria-selected="false">Backend &amp; APIs</button>
+          <button class="filter-tab" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+          <button class="filter-tab" data-filter="core" role="tab" aria-selected="false">Core &amp; Tools</button>
+        </div>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <article class="skill-card reveal" data-category="backend">
+          <div class="skill-card-head">
+            <span class="skill-title">Frameworks &amp; APIs</span>
+            <span class="mono-index">01</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip skill-chip--highlight">Spring Boot</span>
+            <span class="skill-chip skill-chip--highlight">RESTful API</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="languages">
+          <div class="skill-card-head">
+            <span class="skill-title">Programming Languages</span>
+            <span class="mono-index">02</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip">Java</span>
+            <span class="skill-chip">C</span>
+            <span class="skill-chip">PHP</span>
+            <span class="skill-chip">SQL</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="backend">
+          <div class="skill-card-head">
+            <span class="skill-title">Backend &amp; Security</span>
+            <span class="mono-index">03</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip">JWT Authentication</span>
+            <span class="skill-chip">Role-Based Access Control</span>
+            <span class="skill-chip">Payment Gateway Integration</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="languages">
+          <div class="skill-card-head">
+            <span class="skill-title">Web Technologies</span>
+            <span class="mono-index">04</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip">HTML</span>
+            <span class="skill-chip">CSS</span>
+            <span class="skill-chip">Bootstrap</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="core">
+          <div class="skill-card-head">
+            <span class="skill-title">Core Concepts</span>
+            <span class="mono-index">05</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip">Data Structures &amp; Algorithms</span>
+            <span class="skill-chip">Object-Oriented Programming</span>
+            <span class="skill-chip">DBMS</span>
+            <span class="skill-chip">Operating Systems</span>
+          </div>
+        </article>
+
+        <article class="skill-card reveal" data-category="core">
+          <div class="skill-card-head">
+            <span class="skill-title">Tools &amp; Other Skills</span>
+            <span class="mono-index">06</span>
+          </div>
+          <div class="skill-chips">
+            <span class="skill-chip">Git</span>
+            <span class="skill-chip">GitHub</span>
+            <span class="skill-chip">Docker</span>
+            <span class="skill-chip">VS Code</span>
+            <span class="skill-chip">Prompt Engineering</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ink-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Education Section -->
+    <section class="section container" id="education">
+      <div class="edu-layout">
+        <div class="reveal">
+          <div class="section-eyebrow">
+            <span>04 · Academic Path</span>
+          </div>
+          <h2 class="section-heading">Education</h2>
+          <p class="section-sub">
+            Consistent academic performance paired with hands-on software projects and algorithmic practice.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="mono-label">Sep 2023 – May 2027</span>
+                <span class="score-badge">CGPA: 8.28 / 10</span>
+              </div>
+              <h3 class="timeline-title">IILM University</h3>
+              <p class="timeline-degree">B.Tech in Computer Science · Specialization: Artificial Intelligence &amp; Machine Learning (AI/ML)</p>
+              <p class="timeline-location">Greater Noida, Uttar Pradesh</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="mono-label">2022 – 2023</span>
+                <span class="score-badge">82.5%</span>
+              </div>
+              <h3 class="timeline-title">Bal Bharti Vidya Peeth Sr. Sec. School</h3>
+              <p class="timeline-degree">Class XII — Senior Secondary</p>
+              <p class="timeline-location">Gohana, Haryana</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <span class="mono-label">2020 – 2021</span>
+                <span class="score-badge">84%</span>
+              </div>
+              <h3 class="timeline-title">Bal Bharti Vidya Peeth Sr. Sec. School</h3>
+              <p class="timeline-degree">Class X — Secondary</p>
+              <p class="timeline-location">Gohana, Haryana</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ink-rule" aria-hidden="true"></div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section container" id="contact">
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <div class="section-eyebrow">
+            <span>05 · Connect</span>
+          </div>
+          <h2 class="display-heading contact-heading">
+            Let’s build something <em>memorable.</em>
+          </h2>
+          <p class="editorial-sub">
+            Open to internships, junior developer roles, and meaningful collaborations.
+            Fill out the form and your message arrives directly in my inbox with your email attached for reply.
+          </p>
+
+          <div class="email-card">
+            <div class="email-card-meta">
+              <span class="mono-label">Direct Inbox</span>
+              <a href="mailto:amankmrydv1514@gmail.com" class="email-address">amankmrydv1514@gmail.com</a>
+            </div>
+            <button type="button" class="btn-icon" id="copy-email-btn" data-email="amankmrydv1514@gmail.com" aria-label="Copy email address" title="Copy email">
+              <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg id="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+              <span>GitHub</span>
+              <span class="mono-muted">@AMAN-K-Y ↗</span>
+            </a>
+            <a href="https://leetcode.com/u/ydv_aman_kmr/" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+              <span>LeetCode</span>
+              <span class="mono-muted">@ydv_aman_kmr ↗</span>
+            </a>
+            <a href="https://workbridge-frontend-doz6.onrender.com" target="_blank" rel="noopener noreferrer" class="contact-link-item">
+              <span>WorkBridge</span>
+              <span class="mono-muted">Live Demo ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contact-form" action="https://formsubmit.co/amankmrydv1514@gmail.com" method="POST" novalidate>
+            <!-- FormSubmit configuration -->
+            <input type="hidden" name="_subject" value="New message from your Portfolio Website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-row form-row--two">
+              <div class="form-field">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+                <span class="field-error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel">
+                <span class="field-error" id="error-phone" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, project, or idea…" required></textarea>
+              <span class="field-error" id="error-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-ember btn-submit" id="submit-btn">
+              <span class="btn-label">Send Message</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+
+            <p class="form-note">
+              Delivered directly to <strong>amankmrydv1514@gmail.com</strong> with your email set for one-click reply.
+            </p>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-text">Aman<span class="brand-dot">.</span></span>
+        <span class="footer-copy">© <span id="year">2026</span> Aman Kumar Yadav · Built for clarity &amp; speed.</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/AMAN-K-Y" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://leetcode.com/u/ydv_aman_kmr/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        <a href="#top" class="back-to-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
