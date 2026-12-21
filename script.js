@@ -11,7 +11,6 @@
   'use strict';
 
   const RECIPIENT_EMAIL = 'amankmrydv1514@gmail.com';
-  const WEB3FORMS_ACCESS_KEY = 'b8bb6465-a648-4bc8-878a-6f9efc87d7a2';
   const WEB3FORMS_API_URL = 'https://api.web3forms.com/submit';
 
   // Set current year dynamically
@@ -291,23 +290,20 @@
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       try {
+        const formData = new FormData(form);
+        formData.set('name', name);
+        formData.set('phone', phone);
+        formData.set('email', email);
+        formData.set('replyto', email);
+        formData.set('subject', `Portfolio Message from ${name}`);
+        formData.set('from_name', 'Aman Portfolio');
+        formData.set('message', message);
+        formData.delete('botcheck');
+
         const response = await fetch(WEB3FORMS_API_URL, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            name,
-            phone,
-            email,
-            replyto: email,
-            subject: `Portfolio Message from ${name}`,
-            from_name: 'Aman Portfolio',
-            message,
-            botcheck: ''
-          }),
+          headers: { Accept: 'application/json' },
+          body: formData,
           signal: controller.signal
         });
 
