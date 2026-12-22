@@ -66,6 +66,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 18px);
   background-color: var(--ink-deep);
+  overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: rgba(239, 91, 42, 0.38) #0b0a0b;
 }
@@ -79,7 +80,7 @@ body {
   background-color: var(--ink-deep);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -115,7 +116,8 @@ button, input, textarea {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 28px;
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
 }
 
 /* Delicate falling snow overlay */
@@ -1080,6 +1082,7 @@ main, footer {
 .project-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   border-radius: var(--radius-lg);
   border: 1px solid var(--rule);
   background: var(--ink-card);
@@ -1097,6 +1100,8 @@ main, footer {
   padding: 18px 20px 22px;
   border-bottom: 1px solid var(--rule);
   min-height: 208px;
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1118,6 +1123,7 @@ main, footer {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 
 .mockup-dot {
@@ -1125,10 +1131,13 @@ main, footer {
   height: 7px;
   border-radius: 50%;
   background: rgba(251, 247, 243, 0.22);
+  flex-shrink: 0;
 }
 
 .mockup-url {
   margin-left: 8px;
+  min-width: 0;
+  flex: 1;
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text-muted);
@@ -1237,6 +1246,7 @@ main, footer {
 
 .mockup-shortlink {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1247,6 +1257,8 @@ main, footer {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  overflow: hidden;
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid rgba(251, 247, 243, 0.1);
@@ -1305,6 +1317,8 @@ main, footer {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 10.5px;
   padding: 4px 10px;
@@ -1440,6 +1454,7 @@ main, footer {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  min-width: 0;
   padding: 24px;
   border-radius: var(--radius-md);
   border: 1px solid var(--rule);
@@ -1603,6 +1618,10 @@ main, footer {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 56px;
   align-items: start;
+}
+
+.contact-layout > * {
+  min-width: 0;
 }
 
 .contact-heading {
@@ -1971,17 +1990,36 @@ main, footer {
 
 @media (max-width: 720px) {
   .container {
-    padding: 0 20px;
+    padding-left: max(24px, env(safe-area-inset-left));
+    padding-right: max(24px, env(safe-area-inset-right));
   }
 
   .section {
-    padding: 72px 0;
+    padding: 68px 0;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
   }
 
   .hero-card {
     min-height: auto;
     border-radius: 0 0 26px 26px;
-    padding-top: calc(var(--nav-height) + 46px);
+    padding-top: calc(var(--nav-height) + 42px);
+  }
+
+  .hero-inner {
+    gap: 38px;
+    padding-bottom: 28px;
+  }
+
+  .hero-title--name {
+    font-size: clamp(2.35rem, 11vw, 3.2rem);
+    margin-bottom: 22px;
+  }
+
+  .hero-quote {
+    font-size: 1.35rem;
   }
 
   .hero-pillars {
@@ -1989,8 +2027,33 @@ main, footer {
     gap: 16px;
   }
 
+  .display-heading {
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem);
+  }
+
+  .display-heading br {
+    display: none;
+  }
+
+  .section-heading {
+    font-size: clamp(1.6rem, 6.8vw, 2rem);
+  }
+
+  .stack-strip {
+    padding-top: 56px;
+    padding-bottom: 24px;
+  }
+
+  .stack-strip-label {
+    max-width: none;
+  }
+
   .stack-items {
-    gap: 16px;
+    gap: 12px 18px;
+  }
+
+  .stack-item {
+    font-size: 13.5px;
   }
 
   .nav-toggle {
@@ -2000,8 +2063,8 @@ main, footer {
   .nav-links {
     position: fixed;
     top: var(--nav-height);
-    left: 16px;
-    right: 16px;
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
     z-index: 80;
     flex-direction: column;
     align-items: stretch;
@@ -2043,9 +2106,11 @@ main, footer {
 
   .recruiter-brief {
     grid-template-columns: 1fr;
+    margin-top: 38px;
   }
 
   .brief-item {
+    padding: 20px;
     border-right: none;
     border-bottom: 1px solid var(--rule);
   }
@@ -2054,12 +2119,77 @@ main, footer {
     border-bottom: none;
   }
 
+  .coursework-bar {
+    padding: 18px 20px;
+  }
+
+  .strength-card {
+    padding: 24px 20px;
+  }
+
+  .project-preview {
+    padding: 16px 18px 20px;
+    min-height: 175px;
+  }
+
+  .project-body {
+    padding: 22px 20px 24px;
+  }
+
+  .project-facts {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .skill-card {
+    padding: 20px;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 5px;
+  }
+
+  .filter-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+
+  .timeline {
+    padding-left: 22px;
+  }
+
+  .timeline-marker {
+    left: -22px;
+  }
+
+  .timeline-content {
+    padding: 18px 18px;
+  }
+
+  .email-card {
+    padding: 14px 16px;
+  }
+
+  .email-address {
+    font-size: 13.5px;
+    overflow-wrap: anywhere;
+  }
+
   .form-row--two {
     grid-template-columns: 1fr;
   }
 
   .contact-form-wrap {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 
   .mockup-content {
@@ -2079,6 +2209,43 @@ main, footer {
     left: 20px;
     right: 20px;
     text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+
+  .email-card {
+    gap: 10px;
+    padding: 13px 14px;
+  }
+
+  .email-address {
+    font-size: 12px;
+  }
+
+  .editorial-cta-row {
+    gap: 12px;
+  }
+
+  .editorial-cta-row .btn {
+    width: 100%;
+  }
+
+  .project-actions .btn {
+    flex: 1 1 calc(50% - 6px);
+  }
+
+  .hero-pillars {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+  }
+
+  .pillar-name {
+    font-size: 12.5px;
   }
 }
 
