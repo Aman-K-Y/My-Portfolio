@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Aman Kumar Yadav â€” Korean Winter Sunset Portfolio
-   Palette: Persimmon Ember Ã— Deep Ink Charcoal Ã— Crisp Snow
+   Aman Kumar Yadav — Korean Winter Sunset Portfolio
+   Palette: Persimmon Ember × Deep Ink Charcoal × Crisp Snow
    ========================================================================== */
 
 :root {
@@ -347,7 +347,7 @@ main, footer {
 }
 
 /* ==========================================================================
-   Hero Billboard â€” Korean Winter Sunset (Persimmon Ã— Ink Ã— Snow)
+   Hero Billboard — Korean Winter Sunset (Persimmon × Ink × Snow)
    ========================================================================== */
 .hero-stage {
   position: relative;
@@ -361,11 +361,11 @@ main, footer {
   background:
     radial-gradient(ellipse 68% 62% at 54% 18%, #ff7a38 0%, rgba(235, 86, 36, 0.92) 34%, rgba(162, 40, 18, 0.9) 64%, rgba(36, 12, 11, 0.98) 92%, #120b0c 100%),
     linear-gradient(180deg, #e55122 0%, #8f2412 52%, #140b0c 100%);
-  min-height: min(92vh, 790px);
+  min-height: min(calc(100vh - 80px), 740px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: calc(var(--nav-height) + 40px);
+  padding-top: calc(var(--nav-height) + 32px);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
 }
 
@@ -523,8 +523,8 @@ main, footer {
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 54px;
-  padding-bottom: 34px;
+  gap: 44px;
+  padding-bottom: 30px;
 }
 
 .hero-grid {
@@ -663,9 +663,8 @@ main, footer {
 .stack-strip {
   background: var(--ink-strip);
   border-bottom: 1px solid var(--rule);
-  padding: 26px 0;
   margin-top: -34px;
-  padding-top: 60px;
+  padding: 56px 0 22px;
   position: relative;
   z-index: 1;
 }
@@ -674,15 +673,15 @@ main, footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px 28px;
   flex-wrap: wrap;
 }
 
 .stack-strip-label {
   font-size: 12.5px;
   color: var(--text-muted);
-  max-width: 140px;
-  line-height: 1.4;
+  white-space: nowrap;
+  line-height: 1;
 }
 
 .stack-items {

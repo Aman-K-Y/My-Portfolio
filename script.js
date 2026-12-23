@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Aman Kumar Yadav Ã¢â‚¬â€ Portfolio Interactions
+   Aman Kumar Yadav — Portfolio Interactions
    - Quiet winter-evening snowfall canvas
    - Scroll-triggered reveals & active nav state
    - Skill category filtering
@@ -449,7 +449,7 @@
       const btnLabel = submitBtn.querySelector('.btn-label');
       submitBtn.disabled = true;
       submitBtn.classList.add('is-loading');
-      if (btnLabel) btnLabel.textContent = 'SendingÃ¢â‚¬Â¦';
+      if (btnLabel) btnLabel.textContent = 'Sending…';
 
       const mailto = buildMailtoLink(name, phone, email, message);
 
@@ -488,7 +488,7 @@
           const apiMsg = typeof data.message === 'string' ? data.message.trim() : '';
           setFeedback(
             'error',
-            `${apiMsg ? escapeHtml(apiMsg) + ' Ã¢â‚¬â€ ' : 'Could not deliver automatically right now. '}Please <a href="${mailto}">click here to send via your email app</a> instead.`
+            `${apiMsg ? escapeHtml(apiMsg) + ' — ' : 'Could not deliver automatically right now. '}Please <a href="${mailto}">click here to send via your email app</a> instead.`
           );
         }
       } catch (err) {
