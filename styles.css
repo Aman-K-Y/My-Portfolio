@@ -57,6 +57,397 @@
   --transition: 0.35s var(--ease);
 }
 
+/* Warm Light Mode for body sections (front page hero stays identical in both modes!) */
+html[data-theme="light"] {
+  --ink-deep: #f2eae0;
+  --ink-base: #ece2d6;
+  --ink-strip: #e6dacb;
+  --ink-card: #ffffff;
+  --ink-card-hover: #fffdfb;
+  --ink-nav: rgba(242, 234, 224, 0.9);
+  --ink-input: #f8f2eb;
+
+  --ember: #cf4116;
+  --ember-bright: #e55224;
+  --ember-deep: #992a0c;
+  --ember-soft: rgba(207, 65, 22, 0.11);
+  --ember-border: rgba(207, 65, 22, 0.34);
+  --ember-glow: rgba(207, 65, 22, 0.22);
+
+  --snow: #17100e;
+  --text-secondary: #3f312b;
+  --text-muted: #66554d;
+
+  --rule: rgba(38, 22, 16, 0.16);
+  --rule-strong: rgba(38, 22, 16, 0.28);
+
+  --live: #15805b;
+  --live-glow: rgba(21, 128, 91, 0.2);
+  --error: #b92b27;
+  --error-soft: rgba(185, 43, 39, 0.08);
+  --success: #146c4e;
+  --success-soft: rgba(20, 108, 78, 0.09);
+
+  scrollbar-color: rgba(207, 65, 22, 0.42) #f2eae0;
+}
+
+/* Smooth theme illumination transition across page */
+body,
+.site-header,
+.stack-strip,
+.site-footer,
+.recruiter-brief,
+.coursework-bar,
+.strength-card,
+.project-card,
+.skill-card,
+.timeline-content,
+.email-card,
+.contact-form-wrap,
+.form-field input,
+.form-field textarea,
+.filter-tabs,
+.pill,
+.tag,
+.skill-chip,
+.toast {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+/* LOCK FRONT PAGE (Hero + un-scrolled header) IDENTICAL in both dark & light modes */
+html[data-theme="light"] .hero-card {
+  --snow: #fbf7f3;
+  --text-secondary: #b7aca5;
+  --text-muted: #827771;
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .hero-card .hero-title,
+html[data-theme="light"] .hero-card .hero-eyebrow,
+html[data-theme="light"] .hero-card .hero-quote,
+html[data-theme="light"] .hero-card .hero-summary,
+html[data-theme="light"] .hero-card .hero-summary strong,
+html[data-theme="light"] .hero-card .hero-social-links,
+html[data-theme="light"] .hero-card .pillar-name {
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .hero-card .btn-snow {
+  background: #fbf7f3;
+  color: #15100f;
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) {
+  --snow: #fbf7f3;
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .brand-text,
+html[data-theme="light"] .site-header:not(.is-scrolled) .brand-seal,
+html[data-theme="light"] .site-header:not(.is-scrolled) .nav-link {
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .brand-seal {
+  background: rgba(251, 247, 243, 0.14);
+  border-color: rgba(251, 247, 243, 0.34);
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .nav-link {
+  background: rgba(251, 247, 243, 0.15);
+  border-color: rgba(251, 247, 243, 0.28);
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .nav-link:hover {
+  background: rgba(251, 247, 243, 0.26);
+  border-color: rgba(251, 247, 243, 0.48);
+  color: #ffffff;
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .nav-toggle {
+  border-color: rgba(251, 247, 243, 0.28);
+  background: rgba(15, 10, 10, 0.32);
+}
+
+html[data-theme="light"] .site-header:not(.is-scrolled) .nav-toggle-line {
+  background: #fbf7f3;
+}
+
+/* Scrolled header adapts cleanly to light mode */
+html[data-theme="light"] .site-header.is-scrolled .nav-link {
+  background: rgba(28, 19, 16, 0.06);
+  border-color: rgba(28, 19, 16, 0.18);
+  color: #17100e;
+}
+
+html[data-theme="light"] .site-header.is-scrolled .nav-link:hover {
+  background: rgba(28, 19, 16, 0.12);
+}
+
+html[data-theme="light"] .site-header.is-scrolled .nav-link.is-active {
+  background: rgba(207, 65, 22, 0.15);
+  border-color: rgba(207, 65, 22, 0.5);
+  color: #992a0c;
+}
+
+html[data-theme="light"] .site-header.is-scrolled .nav-toggle {
+  border-color: rgba(28, 19, 16, 0.24);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="light"] .site-header.is-scrolled .nav-toggle-line {
+  background: #17100e;
+}
+
+html[data-theme="light"] .btn-ember {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .btn-ghost {
+  background: #ffffff;
+  border-color: rgba(38, 22, 16, 0.26);
+  color: #17100e;
+  box-shadow: 0 2px 8px rgba(42, 22, 12, 0.06);
+}
+
+html[data-theme="light"] .btn-ghost:hover {
+  background: #f5ede4;
+  border-color: rgba(38, 22, 16, 0.4);
+}
+
+html[data-theme="light"] .stack-strip {
+  border-bottom-color: rgba(38, 22, 16, 0.16);
+}
+
+html[data-theme="light"] .stack-item {
+  color: #362924;
+}
+
+html[data-theme="light"] .stack-item--accent {
+  color: #17100e;
+}
+
+/* Crisp, unmistakable card visibility in light mode */
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .strength-card,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .timeline-content,
+html[data-theme="light"] .recruiter-brief,
+html[data-theme="light"] .coursework-bar,
+html[data-theme="light"] .email-card,
+html[data-theme="light"] .contact-form-wrap {
+  background: #ffffff;
+  border: 1px solid rgba(38, 22, 16, 0.18);
+  box-shadow:
+    0 2px 6px rgba(42, 22, 12, 0.05),
+    0 12px 30px rgba(42, 22, 12, 0.08);
+}
+
+html[data-theme="light"] .project-card:hover,
+html[data-theme="light"] .strength-card:hover,
+html[data-theme="light"] .skill-card:hover,
+html[data-theme="light"] .timeline-content:hover {
+  border-color: rgba(207, 65, 22, 0.45);
+  box-shadow:
+    0 4px 10px rgba(42, 22, 12, 0.06),
+    0 20px 44px rgba(42, 22, 12, 0.13);
+}
+
+html[data-theme="light"] .brief-item {
+  border-color: rgba(38, 22, 16, 0.14);
+}
+
+html[data-theme="light"] .filter-tabs {
+  background: #ffffff;
+  border-color: rgba(38, 22, 16, 0.18);
+  box-shadow: 0 4px 14px rgba(42, 22, 12, 0.06);
+}
+
+html[data-theme="light"] .filter-tab {
+  color: #3f312b;
+}
+
+html[data-theme="light"] .filter-tab.is-active {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .pill,
+html[data-theme="light"] .tag,
+html[data-theme="light"] .skill-chip {
+  background: #f0e6da;
+  border-color: rgba(38, 22, 16, 0.16);
+  color: #2f231e;
+}
+
+html[data-theme="light"] .skill-chip--highlight {
+  background: rgba(207, 65, 22, 0.13);
+  border-color: rgba(207, 65, 22, 0.4);
+  color: #992a0c;
+}
+
+html[data-theme="light"] .score-badge {
+  background: rgba(207, 65, 22, 0.12);
+  border-color: rgba(207, 65, 22, 0.36);
+  color: #992a0c;
+}
+
+html[data-theme="light"] .project-facts {
+  background: #f4ece3;
+  border-color: rgba(38, 22, 16, 0.14);
+  color: #4b3c35;
+}
+
+html[data-theme="light"] .project-facts strong {
+  color: #17100e;
+}
+
+html[data-theme="light"] .project-points {
+  color: #3a2d27;
+}
+
+html[data-theme="light"] .project-preview--ember,
+html[data-theme="light"] .project-preview--ink {
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .mockup-title,
+html[data-theme="light"] .url-text--accent {
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .mockup-chips span,
+html[data-theme="light"] .mockup-url,
+html[data-theme="light"] .url-text,
+html[data-theme="light"] .url-label {
+  color: rgba(251, 247, 243, 0.84);
+}
+
+html[data-theme="light"] .form-field input,
+html[data-theme="light"] .form-field textarea {
+  border-color: rgba(38, 22, 16, 0.24);
+  background: #fbf7f2;
+  color: #17100e;
+}
+
+html[data-theme="light"] .form-field input:-webkit-autofill,
+html[data-theme="light"] .form-field input:-webkit-autofill:hover,
+html[data-theme="light"] .form-field input:-webkit-autofill:focus,
+html[data-theme="light"] .form-field textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fbf7f2 inset !important;
+  -webkit-text-fill-color: #17100e !important;
+  caret-color: #17100e;
+}
+
+html[data-theme="light"] .btn-icon {
+  background: #f4ece3;
+  border-color: rgba(38, 22, 16, 0.2);
+  color: #17100e;
+}
+
+html[data-theme="light"] .site-footer {
+  background: #e6dacb;
+  border-top-color: rgba(38, 22, 16, 0.16);
+}
+
+html[data-theme="light"] .toast {
+  background: rgba(23, 16, 14, 0.94);
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .chapter-dot::after {
+  background: rgba(28, 19, 16, 0.28);
+}
+
+html[data-theme="light"] .chapter-label {
+  background: #17100e;
+  color: #fbf7f3;
+}
+
+html[data-theme="light"] .nav-links.is-open {
+  background-color: #faf4ed;
+  border-color: rgba(207, 65, 22, 0.34);
+  box-shadow: 0 24px 60px rgba(42, 24, 18, 0.2);
+}
+
+/* Hanging Chinese Paper Lantern under the hut's left roof corner (calm matte, no bright glow) */
+.hut-lantern {
+  transform-box: view-box;
+  transform-origin: -54px 49px;
+  animation: lanternSway 5.2s ease-in-out infinite;
+}
+
+.lantern-core {
+  opacity: 0.32;
+  transition: opacity 0.4s ease;
+}
+
+.lantern-body {
+  filter: none;
+}
+
+/* Subtle lit state when light mode is on (stays calm, never harsh or glowing) */
+html[data-theme="light"] .hut-lantern .lantern-core {
+  opacity: 0.56;
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+/* Transparent interactive hitbox synced over the SVG lantern */
+.lantern-hitbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 58px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  z-index: 48;
+  opacity: 1;
+  outline: none;
+}
+
+.lantern-hitbox:focus {
+  outline: none;
+}
+
+.lantern-hitbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 210, 150, 0.55);
+}
+
+/* Expanding golden light-burst ripple when toggling lantern ON/OFF */
+.lantern-wave {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(255, 214, 168, 0.22) 0%, rgba(255, 166, 98, 0.1) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 55;
+  opacity: 0;
+}
+
+.lantern-wave.is-bursting {
+  animation: lanternWaveBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lanternWaveBurst {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(110); opacity: 0; }
+}
+
 /* Reset & Base */
 *, *::before, *::after {
   box-sizing: border-box;

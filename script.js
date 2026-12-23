@@ -562,7 +562,10 @@
 
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 244, 235, ${f.alpha})`;
+          const isLight = document.documentElement.dataset.theme === 'light';
+          ctx.fillStyle = isLight
+            ? `rgba(180, 148, 128, ${f.alpha * 0.65})`
+            : `rgba(255, 244, 235, ${f.alpha})`;
           ctx.fill();
         }
         rafId = window.requestAnimationFrame(tick);
@@ -581,5 +584,85 @@
         }
       });
     }
+  }
+  /* ------------------------------------------------------------------------
+     8. Hanging Chinese Lantern Light-Mode Toggle
+        Default stays evening dark mode; clicking the glowing dim lantern
+        under the hut's roof lights up the entire site in warm winter-morning
+        light mode (with an expanding golden ripple from the lantern).
+     ------------------------------------------------------------------------ */
+  const hutLantern = document.getElementById('hut-lantern');
+  const lanternBody = document.querySelector('#hut-lantern .lantern-body');
+  const lanternHitbox = document.getElementById('lantern-hitbox');
+  const lanternWave = document.getElementById('lantern-wave');
+
+  if (hutLantern && lanternBody && lanternHitbox) {
+    const syncLanternHitbox = () => {
+      const rect = lanternBody.getBoundingClientRect();
+      // Hide hitbox when lantern has scrolled out of view above navbar
+      const visible = rect.width > 0 && rect.bottom > 60 && rect.top < window.innerHeight;
+      if (!visible) {
+        lanternHitbox.style.pointerEvents = 'none';
+        lanternHitbox.style.opacity = '0';
+        return;
+      }
+      const w = Math.max(40, rect.width + 18);
+      const h = Math.max(54, rect.height + 26);
+      lanternHitbox.style.pointerEvents = 'auto';
+      lanternHitbox.style.opacity = '1';
+      lanternHitbox.style.width = `${w.toFixed(1)}px`;
+      lanternHitbox.style.height = `${h.toFixed(1)}px`;
+      lanternHitbox.style.left = `${(rect.left + rect.width / 2 - w / 2).toFixed(1)}px`;
+      lanternHitbox.style.top = `${(rect.top + rect.height / 2 - h / 2 + 4).toFixed(1)}px`;
+    };
+
+    const toggleLanternLight = () => {
+      const rect = lanternBody.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const html = document.documentElement;
+      const turningOn = html.dataset.theme !== 'light';
+
+      if (turningOn) {
+        html.dataset.theme = 'light';
+        lanternHitbox.setAttribute('aria-pressed', 'true');
+        lanternHitbox.setAttribute('aria-label', 'Turn off light mode');
+        lanternHitbox.setAttribute('title', 'Click lantern to return to winter evening');
+        showToast('Lantern lit — winter morning mode');
+      } else {
+        delete html.dataset.theme;
+        lanternHitbox.setAttribute('aria-pressed', 'false');
+        lanternHitbox.setAttribute('aria-label', 'Turn on light mode');
+        lanternHitbox.setAttribute('title', 'Click lantern to turn on light mode');
+        showToast('Evening mode restored');
+      }
+
+      if (lanternWave && !prefersReducedMotion) {
+        lanternWave.style.left = `${cx.toFixed(1)}px`;
+        lanternWave.style.top = `${cy.toFixed(1)}px`;
+        lanternWave.classList.remove('is-bursting');
+        void lanternWave.offsetWidth;
+        lanternWave.classList.add('is-bursting');
+      }
+      lanternHitbox.blur();
+    };
+
+    lanternHitbox.addEventListener('click', toggleLanternLight);
+
+    // Keep hitbox locked to lantern during resize, scroll parallax & subtle sway
+    let syncTick = false;
+    const requestSync = () => {
+      if (syncTick) return;
+      syncTick = true;
+      window.requestAnimationFrame(() => {
+        syncLanternHitbox();
+        syncTick = false;
+      });
+    };
+
+    syncLanternHitbox();
+    window.addEventListener('scroll', requestSync, { passive: true });
+    window.addEventListener('resize', requestSync, { passive: true });
+    window.addEventListener('load', syncLanternHitbox);
   }
 })();
